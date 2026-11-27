@@ -25,16 +25,8 @@ Execute Django admin and create details for 10 books
 
 ## PROGRAM
 
-admins.py:
-from django.contrib import admin # type: ignore
-from .models import Ecom_DB
-
-class Ecom_DBAdmin(admin.ModelAdmin):
-    list_display=["Product_name","S_no","Product_type","Price","Year"]
-
-admin.site.register(Ecom_DB, Ecom_DBAdmin)
-
-models.py:
+### models.py
+```python
 from django.db import models # type: ignore
 from django.contrib import admin # type: ignore
 
@@ -44,21 +36,26 @@ class Ecom_DB(models.Model):
     Product_type = models.CharField(max_length=20)
     Price = models.CharField(max_length=20)
     Year = models.IntegerField()
+```
 
-~~~
+### admin.py
+```python
+from django.contrib import admin # type: ignore
+from .models import Ecom_DB
 
+class Ecom_DBAdmin(admin.ModelAdmin):
+    list_display=["Product_name","S_no","Product_type","Price","Year"]
 
-
-
+admin.site.register(Ecom_DB, Ecom_DBAdmin)
+```
 
 ## OUTPUT
 
-<img width="731" height="416" alt="Screenshot 2026-11-27 080530" src="https://github.com/user-attachments/assets/13230c39-da83-40a6-966c-c7cfeda06648" />
-
-<img width="848" height="405" alt="Screenshot 2026-11-27 080513" src="https://github.com/user-attachments/assets/f202a315-b2c1-44aa-9659-7210a22888c6" />
-
-
 Include the screenshot of your admin page.
+
+![Server Output](server_output.png)
+
+![Admin Page Output](admin_output.png)
 
 
 ## RESULT
